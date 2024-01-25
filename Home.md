@@ -1,1 +1,28 @@
-Welcome to the markravinet.github.io wiki!
+## The Ecological & Evolutionary Genetics Group at UiO
+
+Welcome to the wiki pages for the EEG group based at CEES, UiO. Here you will find all the information you need on samples available in the lab, protocols for performing analyses, our data storage policies and how to access the Saga HPC.
+
+If you have any questions or need advice, please contact Mark! 
+
+### Introductions and tutorials
+1. [An Introduction to Unix](https://speciationgenomics.github.io/getting_used_to_unix/) - where to start if you're completely new!
+2. [Going further with Unix](https://speciationgenomics.github.io/getting_used_to_unix/) - and if you want to develop more skills.
+3. [Speciation Genomics](https://speciationgenomics.github.io/) - a crash course in using genomic data to study speciation and adaptation - many useful and relevant tutorials hosted here.
+4. [Working with ebird data](https://markravinet.github.io/ebird_light_pollution/) - a short series of tutorials for working with data from eBird.
+5. [An introduction to using R for evolutionary genomics](https://evolutionarygenetics.github.io/)
+6. [Modelling and spatial analysis](https://landriversea.github.io/) - some notes and tutorials from a course from Sweden in 2023.
+
+### Important links and information
+
+1. [The sparrow sample catalogue](https://docs.google.com/spreadsheets/d/1skZOeMWOVOQwf02NhBJlwwTd6afYlAzFDjRrIWNsqKc/edit?usp=sharing) - **NB: Access is restricted - you need to request access from Mark to be able to view this**
+2. [Getting started with the HPC](1_getting_started_hpc.md) - our guide for working on the Saga HPC cluster.
+3. [Working on the HPC](2_working_on_the_hpc.md) - a short how-to-guide to slurm and submitting jobs.
+4. [Managing data](3_managing_data.md) - a guide to working with data within the sparrow project. 
+
+## Tools and scripts
+
+1. [The group genotyping pipeline](https://github.com/markravinet/genotyping_pipeline) - Nextflow-based genotyping pipeline for fast and efficient genotyping of multiple samples.
+
+### Style guides and further information
+
+Under construction...
