@@ -5,6 +5,7 @@ Welcome to the wiki pages for the EEG group based at CEES, UiO. Here you will fi
 If you have any questions or need advice, please contact Mark! 
 
 ### Introductions and tutorials
+
 1. [An Introduction to Unix](https://speciationgenomics.github.io/getting_used_to_unix/) - where to start if you're completely new!
 2. [Going further with Unix](https://speciationgenomics.github.io/getting_used_to_unix/) - and if you want to develop more skills.
 3. [Speciation Genomics](https://speciationgenomics.github.io/) - a crash course in using genomic data to study speciation and adaptation - many useful and relevant tutorials hosted here.
@@ -15,9 +16,10 @@ If you have any questions or need advice, please contact Mark!
 ### Important links and information
 
 1. [The sparrow sample catalogue](https://docs.google.com/spreadsheets/d/1skZOeMWOVOQwf02NhBJlwwTd6afYlAzFDjRrIWNsqKc/edit?usp=sharing) - **NB: Access is restricted - you need to request access from Mark to be able to view this**
-2. [Getting started with the HPC](1_getting_started_hpc.md) - our guide for working on the Saga HPC cluster.
-3. [Working on the HPC](2_working_on_the_hpc.md) - a short how-to-guide to slurm and submitting jobs.
-4. [Managing data](3_managing_data.md) - a guide to working with data within the sparrow project. 
+2. [Group equipment list](https://docs.google.com/spreadsheets/d/1-0b53Q-rPWFUNvcfKXyRFwLjBuk-ujealTd061Zz4XU/edit?usp=sharing) - **As above, please ask for access if required**
+3. [Getting started with the HPC](1_getting_started_hpc) - our guide for working on the Saga HPC cluster.
+4. [Working on the HPC](2_working_on_the_hpc) - a short how-to-guide to slurm and submitting jobs.
+5. [Managing data](3_managing_data) - a guide to working with data within the sparrow project. 
 
 ## Tools and scripts
 
