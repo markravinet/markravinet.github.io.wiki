@@ -54,7 +54,7 @@ RGB values.
 | hispaniolensis     | <span style="color:#8B0000;">red4</span>         | \#8B0000    | 139 | 0   | 0   |
 | hyrcanus           | <span style="color:#00FF7F;">springgreen1</span> | \#00FF7F    | 0   | 255 | 127 |
 | indicus.           | <span style="color:#FFAEB9;">lightpink</span>    | \#FFAEB9    | 255 | 174 | 185 |
-| italiae            | <code style="color:#FFD700;">gold</code>         | \#FFD700    | 255 | 215 | 0   |
+| italiae            | <code style="color:gold;">gold</code>         | \#FFD700    | 255 | 215 | 0   |
 | persicus           | <span style="color:#FF7F24;">chocolate1</span>   | \#FF7F24    | 255 | 127 | 36  |
 
 ## General tips
