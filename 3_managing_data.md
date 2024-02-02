@@ -160,6 +160,17 @@ is important to also record the original ID assigned by the collector
 (especially if it is a collaborator). All reads included in the datasets
 and all downstream files **MUST** use this name.
 
+**Note** you may notice that some samples occur as duplicates in the
+catalogue. There is a reason for this - some samples have been sequenced
+more than once. If you look closely at the read names, you will see that
+each row corresponds to a different pair of reads. There are several
+reasons this might be the case - i.e. replicate sequencing to ensure
+enough coverage, sequencing across multiple lanes to prevent batch
+affects and so on. It is not an error and the [genotyping
+pipeline](https://github.com/markravinet/genotyping_pipeline) is built
+to account for this, so it is no problem to provide it with multiples of
+the same sample.
+
 The whole point of these IDs is so that metadata can be easily encoded
 in the sample names, to make it much easier for you to parse downstream
 analyses. H/T to PhD student Jack Harper for helping design these codes.
@@ -254,8 +265,9 @@ ls /nird/projects/NS10082K/
 
 You can also log-in to NIRD as a separate cluster to Saga. For example:
 
-    {shell}
-    ssh username@login.nird-lmd.sigma2.no
+``` {shell}
+ssh username@login.nird-lmd.sigma2.no
+```
 
 At present, we are using NIRD to store reads although this will change
 in the near future. It is used to store our most important data as a
