@@ -26,7 +26,8 @@ If you have any questions or need advice, please contact Mark!
 ## Tools and scripts
 
 1. [The group genotyping pipeline](https://github.com/markravinet/genotyping_pipeline) - Nextflow-based genotyping pipeline for fast and efficient genotyping of multiple samples.
+2. [The group phasing pipeline](https://github.com/markravinet/phasing_pipeline) - Nextflow-based phasing pipeline for fast and efficient phasing of many samples across a vcf for the entire genome.
 
 ### Style guides and further information
 
-Under construction...
+See [here](5_style_guide) for details on how to set colours for figures and plots. 
