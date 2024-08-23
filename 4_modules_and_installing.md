@@ -68,71 +68,9 @@ For more information on modules, see
 ## Installing things yourself
 
 Often you will need to install things yourself. The easiest way to do
-this is to use `miniconda` - i.e. a stripped down version of the full
-`conda` package manager. At the moment, we do not have a shared group
-`conda` installation, so it is important you maintain your own properly.
+this is to use `miniconda` - i.e. a stripped down version of the full
+`conda` package manager. 
 
-### Setting up conda
+As of August 2024, we are moving towards a model of using a **shared** conda installation, managed via the modules pre-installed on the Saga infrastructure. For more details on this, [see this guide](5_using_conda_Saga.md).
 
-Firstly, ensure you are in your directory on `/cluster/projects/` -
-i.e.:
-
-``` {shell}
-cd /cluster/projects/nn10082k/name
-```
-
-Next, use `wget` to download the latest version of `miniconda`:
-
-``` {shell}
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-```
-
-We then load this with bash which will install `conda` in your
-directory. **NB** even though we downloaded miniconda, it is still
-(confusingly) referred to `conda` when you use it:
-
-``` {shell}
-bash Miniconda3-latest-Linux-x86_64.sh
-```
-
-Once installation is done, you can update `conda` like so:
-
-``` {shell}
-conda update conda
-```
-
-It’s also important to ensure you have access to the `bioconda`
-channels, which have a lot of the important tools we use in our
-analyses. Do this like so:
-
-``` {shell}
-conda config --add channels defaults
-conda config --add channels bioconda
-conda config --add channels conda-forge
-conda config --set channel_priority strict
-```
-
-Finally, we will install `mamba` which is a much faster wrapper for
-`conda`
-
-``` {shell}
-conda install -c conda-forge mamba
-```
-
-### Installing with conda
-
-There are lots of possibilities with `conda`. For example, you can set
-up environments for specific analyses. You can also install packages
-directly. Here is a simple example with installing the latest version
-`bcftools` using `mamba`:
-
-``` {shell}
-  mamba install bcftools
-```
-
-You can check the bioconda website for examples of recipes for how to
-install packages.
-[Here](https://bioconda.github.io/recipes/bcftools/README.html) is an
-example with `bcftools`. You can also install environments from others -
-i.e. such as with [the genotyping
-pipeline](https://github.com/markravinet/genotyping_pipeline).
+If you would like to use a custom `conda` installation, please ask me first unless I have discussed it with you already. 

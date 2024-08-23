@@ -20,8 +20,9 @@ If you have any questions or need advice, please contact Mark!
 3. [Getting started with the HPC](1_getting_started_hpc) - our guide for working on the Saga HPC cluster.
 4. [Working on the HPC](2_working_on_the_hpc) - a short how-to-guide to slurm and submitting jobs.
 5. [Managing data](3_managing_data) - a guide to working with data within the sparrow project. 
-6. [Modules and installing](4_modules_and_installing) - how to install modules and run your own `conda` installation.
-7. [The sparrow style guide](5_style_guide) - guidelines for visualising data with custom palettes. 
+6. [Modules and installing](4_modules_and_installing) - how to view and load modules.
+7. [Running conda on the cluster](5_using_conda_Saga.md) - how to run `conda` using Saga modules.
+8. [The sparrow style guide](6_style_guide) - guidelines for visualising data with custom palettes. 
 
 ## Tools and scripts
 
