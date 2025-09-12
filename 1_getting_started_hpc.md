@@ -88,7 +88,24 @@ will vary based on your username):
 /cluster/home/username
 ```
 
-And that’s it - you’re in and ready to start working.
+And that’s it - you’re in and ready to start working. But next there is a very important step you must complete!
+
+### Give others access to your workdir for easier debugging
+
+For most of your time on the cluster, you will be working in `$USERWORK` - i.e. the working directory. The path is typically:
+
+```{shell}
+/cluster/work/users/username
+```
+
+Where `username` is your own username. To make it accessible to others (i.e. me, other group members who want to help you), do the following:
+
+
+```{shell}
+chmod -R 775 /cluster/work/users/username
+```
+
+This has the slight disadvantage of giving access to *everyone* on the cluster but no one can write to or delete files in your directory but you (and the system admins). However if one of us needs to help you, this will at least let us see what is going on.
 
 ### Making logging in easier
 
