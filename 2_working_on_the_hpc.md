@@ -1,5 +1,4 @@
 # Working on the HPC
-Mark Ravinet
 
 ## Introduction
 
@@ -25,6 +24,9 @@ system on Saga is built on
 [slurm](https://en.wikipedia.org/wiki/Slurm_Workload_Manager). This
 takes a bit of getting used to, but is generally quite easy to use. We
 will walk through a submitting a basic job to get an idea.
+
+Once you have got the hang of the skills taught here, **it is essential** that you read the guide on
+how to choose memory, the number of CPUs and the run time of a job properly. You can find that [here](3_resources)
 
 ## Submitting a simple job
 
@@ -559,5 +561,5 @@ addition to your work on the HPC!
 You should now have a basic idea of how to run jobs under the slurm
 schedule manager. Although this might seem a little abstract at this
 point, it does get a lot easier to handle once you are familiar wth it.
-In the next tutorial, we learn about loading modules to get access to
+In the [next tutorial](4_modules_and_installing), we learn about loading modules to get access to
 software and also how to run an array job on the scheduler.

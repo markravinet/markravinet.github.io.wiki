@@ -1,5 +1,4 @@
 # Modules, programs and installations
-Mark Ravinet
 
 ## Introduction
 

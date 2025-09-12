@@ -1,5 +1,4 @@
 # Style guide - for working with sparrow data
-Mark Ravinet
 
 ## Introduction
 

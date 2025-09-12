@@ -1,5 +1,4 @@
 # Getting started with the HPC
-Mark Ravinet
 
 ## Introduction
 

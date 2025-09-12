@@ -1,5 +1,4 @@
 # Managing data on the HPC
-Mark Ravinet
 
 ## Introduction
 
