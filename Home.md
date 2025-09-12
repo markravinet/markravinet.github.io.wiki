@@ -19,7 +19,7 @@ If you have any questions or need advice, please contact Mark!
 2. [Group equipment list](https://docs.google.com/spreadsheets/d/1-0b53Q-rPWFUNvcfKXyRFwLjBuk-ujealTd061Zz4XU/edit?usp=sharing) - **As above, please ask for access if required**
 3. [Getting started with the HPC](1_getting_started_hpc) - our guide for working on the Saga HPC cluster.
 4. [Working on the HPC](2_working_on_the_hpc) - a short how-to-guide to slurm and submitting jobs.
-5. [Requesting memory and CPUs during job submissions]() - a **MUST READ** guide for ensuring you request the right amount of resources
+5. [Requesting memory and CPUs during job submissions](3_resources) - a **MUST READ** guide for ensuring you request the right amount of resources
 6. [Managing data](3_managing_data) - a guide to working with data within the sparrow project. 
 7. [Modules and installing](4_modules_and_installing) - how to view and load modules.
 8. [Running conda on the cluster](5_using_conda_Saga) - how to run `conda` using Saga modules.
