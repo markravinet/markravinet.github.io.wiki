@@ -40,21 +40,28 @@ memory_check.py my_example.slurm
 This should process your script and then give you estimates on the cost. An example looks like this:
 
 ``` {shell}
-**** Memory check run on job script for EXAMPLE_JOB***
+**** COST CHECK ON JOB SCRIPT example_job***
 
-This job will request 96 Gb of memory, 8 CPUs and will run for a maximum of 168 hours
+REQUESTED RESOURCES
+Memory:  96 Gb
+CPUs:  8 Gb
+Hours:  168 Gb  (168 CPU hours)
+Queue:  normal
 
-Your estimated CPU cost is 8
-If run on the normal queue, the estimated cost is:  4156.2355968 CPU hours
-If run on the bigmem queue, the estimated cost is:  1782.0988416 CPU hours - use this if you need more than 8 Gb per CPU
-If run on the hugemem queue, the estimated cost is:  170.89277184 CPU hours - use this if you need even more than that!
+COST (on each queue)
+normal:  4156.2355968 CPU hours
+bigmem:  1782.0988416 CPU hours - use if you need more than 8 Gb per CPU
+hugemem:  170.89277184 CPU hours - use if you need more than 32 Gb per CPU
 
-Note that these are estimates based on your job running the entire time you have requested (168 hours in this case)
-Saga job pricing will charge whichever is larger - the CPU cost or the estimated cost for running on your chosen queue
-We have -18078.77 CPU hours remaining - keep this in mind and test your job - do you really need as much memory or as many CPUs as requested?
+WHICH QUEUE?
+Current:  normal
+Recommended:  bigmem
+
+Note that these are estimates based on your job running the entire time you have requested - i.e. 168 hours here
+The final cost will depend on the CPUs and memory you request. Run a test job and check it's efficiency using seff
 ```
 
-You can see that it outputs your estimated costs on each of the three queues and tells you how many CPU hours remain. This is a very costly job that requests a lot of memory. It would cost substantially less if it is run on the larger memory queues. In this example there 8 CPUs requested and 96 Gb of memory - this is 12 Gb per CPU - so it should at the very least be submitted to the `bigmem` queue.
+You can see that it outputs your estimated costs on each of the three queues and tells you how many CPU hours remain. This is a very costly job that requests a lot of memory. It would cost substantially less if it is run on the larger memory queues. In this example there 8 CPUs requested and 96 Gb of memory - this is 12 Gb per CPU - so it should be submitted to the `bigmem` queue.
 
 ## Run a test job - an illustrative example as to why
 
