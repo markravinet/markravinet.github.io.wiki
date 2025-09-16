@@ -45,20 +45,29 @@ This should process your script and then give you estimates on the cost. An exam
 REQUESTED RESOURCES
 Memory:  96 Gb
 CPUs:  8 Gb
-Hours:  168 Gb  (168 CPU hours)
+Hours:  168 Hrs  (168 CPU hours)
 Queue:  normal
 
-COST (on each queue)
-normal:  4156.2355968 CPU hours
-bigmem:  1782.0988416 CPU hours - use if you need more than 8 Gb per CPU
-hugemem:  170.89277184 CPU hours - use if you need more than 32 Gb per CPU
+BILLED CPU HOURS (on each queue)
+normal:  4156.24 CPU hours
+bigmem:  1782.1 CPU hours - use if you need more than 8 Gb per CPU
+hugemem:  170.89 CPU hours - avoid occupying hugemem with jobs needing less than 32 Gb per CPU
+
+MONETARY COST (on each queue, at market price)
+normal:  540.31 NOK
+bigmem:  231.67 NOK
+hugemem:  22.22 NOK
 
 WHICH QUEUE?
 Current:  normal
 Recommended:  bigmem
 
-Note that these are estimates based on your job running the entire time you have requested - i.e. 168 hours here
-The final cost will depend on the CPUs and memory you request. Run a test job and check it's efficiency using seff
+Note that these are estimates based on your job running the entire time you have requested.
+The final cost will depend on whether CPU or RAM limits other user's resource access.
+If your billed cost is greater than CPUs * Hrs, this is because you ask for more RAM than each CPU has on average.
+
+We have -18078.77 CPU hours remaining. Keep this in mind. Do you need as much RAM or as many CPUs as requested?
+Run a test job and check it's efficiency using seff.
 ```
 
 You can see that it outputs your estimated costs on each of the three queues and tells you how many CPU hours remain. This is a very costly job that requests a lot of memory. It would cost substantially less if it is run on the larger memory queues. In this example there 8 CPUs requested and 96 Gb of memory - this is 12 Gb per CPU - so it should be submitted to the `bigmem` queue.
