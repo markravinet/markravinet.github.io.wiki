@@ -37,7 +37,7 @@ access** (i.e. two separate applications).
 
 When you apply, you will need to ensure you do the following: - Choose
 NIRD under resources; set project to `NS10082K` (storage) - Choose Saga;
-set project to `NS10082K`
+set project to `NN10082K`
 
 Notify me when you have done this and I will grant you access when your
 application comes to me for approval.
