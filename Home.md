@@ -27,8 +27,10 @@ If you have any questions or need advice, please contact Mark!
 
 ## Tools and scripts
 
-1. [The group genotyping pipeline](https://github.com/markravinet/genotyping_pipeline) - Nextflow-based genotyping pipeline for fast and efficient genotyping of multiple samples.
-2. [The group phasing pipeline](https://github.com/markravinet/phasing_pipeline) - Nextflow-based phasing pipeline for fast and efficient phasing of many samples across a vcf for the entire genome.
+1. [Group repository for scripts and analyses](https://github.com/EcoEvoGenomics) - including the home of the Nextflow-based pipelines Erik has been working on.
+2. [The group genotyping pipeline](https://github.com/EcoEvoGenomics/genotyping_pipeline) - the home of XENO - e__X__tremely __E__fficient genotyping pipeline for __N__on-model __O__rganisms a Nextflow-based genotyping pipeline for fast and efficient genotyping of multiple samples using GPUs
+3. [Reproducible analysis pipelines](https://github.com/EcoEvoGenomics/pipelines) - the home of RIPLEY - __R__eproducible __P__ipe__L__ines for __E__volutionary analy__Y__is - Nextflow-based workflows for producing standard analyses such as PCA, ADMIXTURE and mitochondrial analyses
+4. [Shared group scripts](https://github.com/EcoEvoGenomics/scripts) - shareable scripts that group memmbers have writen and are happy to share.
 
 ### Style guides and further information
 

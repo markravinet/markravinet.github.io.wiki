@@ -20,6 +20,10 @@ CPU hours are the billing units - i.e. jobs cost CPU hours and then are deducted
 
 However, what you should keep in mind is that the cost of a job scales by how much memory you request, the number of CPUs and the time it runs for. We are billed for **the amount requested** (except for time) and so if you request a huge amount of memory and CPUs but you only use a little bit of that request, your job will cost many times more than it should. **This is why we need to ensure jobs are efficient.** 
 
+## A short note on the pipelines
+
+For those of you using the genotyping pipelines, you do not need to really check the CPU costs as the nextflow scripts are designed to deal with this for you. You should mainly perform these checks for non-pipeline scripts or any custom analyses you are performing.
+
 ## A quick start guide
 
 Looking to quickly get an overview of how to make sure you aren't burning up all our resources? Take the following steps:
@@ -31,46 +35,99 @@ Looking to quickly get an overview of how to make sure you aren't burning up all
 
 ## Calculating potential job costs
 
-To do the hard work, I have written a utility script in python that will calculate how much a job could potentially cost. If you followed all the steps [here](working_on_the_hpc) then you will be able to run this without issue. It takes a single slurm script (i.e. like the one you would submit) as an input. Run it like so:
+To do the hard work, Erik and I have written a utility script in python that will calculate how much a job could potentially cost. Full disclosure, I had the original idea, Erik made it much nicer than my old script! If you followed all the steps [here](2_working_on_the_hpc) then you will be able to run this without issue. It takes a single slurm script (i.e. like the one you would submit) as an input. Run it like so:
 
 ``` {shell}
-memory_check.py my_example.slurm
+job_cost.py my_example.slurm
 ```
 
-This should process your script and then give you estimates on the cost. An example looks like this:
+**NB - try to ensure you do not have comments AFTER your `#SBATCH` commands in your slurm scripts!** In line comments like the example below will not work with the script. The simplest solution is just to put them on a separate line.
+
+```{shell}
+#SBATCH --time 1-12:00:00 # This comment will break the time argument and the script will complain you have not provided time
+```
+
+Once you've ensured that your slurm script conforms to the formatting, running the utility will give you estimates on the cost. An example looks like this (NB it has prettier colours on Saga):
 
 ``` {shell}
-**** COST CHECK ON JOB SCRIPT example_job***
 
-REQUESTED RESOURCES
-Memory:  96 Gb
-CPUs:  8 Gb
-Hours:  168 Hrs  (168 CPU hours)
-Queue:  normal
+================= Saga Job Cost Report =====================
 
-BILLED CPU HOURS (on each queue)
-normal:  4156.24 CPU hours
-bigmem:  1782.1 CPU hours - use if you need more than 8 Gb per CPU
-hugemem:  170.89 CPU hours - avoid occupying hugemem with jobs needing less than 32 Gb per CPU
+┌──────────────────────── WARNING ─────────────────────────┐
+│                                                          │
+│   This job can be expensive!                             │
+│                                                          │
+│   Highest possible cost: 80,094.12 CPU-hours             │
+│   On queue: normal                                       │
+│   Expense: 10,412.24 NOK at market price                 │
+│                                                          │
+│   Consider reducing walltime, CPUs, or requested         │
+│   memory, or choosing a different queue. Carefully       │
+│   inspect the calculated cost also on the cheapest       │
+│   queue. It could be unacceptably high as well.          │
+│                                                          │
+└──────────────────────────────────────────────────────────┘
 
-MONETARY COST (on each queue, at market price)
-normal:  540.31 NOK
-bigmem:  231.67 NOK
-hugemem:  22.22 NOK
+┌───────────────────── CHEAPEST QUEUE ─────────────────────┐
+│                                                          │
+│   Cheapest cost: 24,864.00 CPU-hours                     │
+│   On queue: hugemem                                      │
+│   Expense: 3,232.32 NOK at market price                  │
+│                                                          │
+└──────────────────────────────────────────────────────────┘
 
-WHICH QUEUE?
-Current:  normal
-Recommended:  bigmem
+================= Basic ====================================
 
-Note that these are estimates based on your job running the entire time you have requested.
-The final cost will depend on whether CPU or RAM limits other user's resource access.
-If your billed cost is greater than CPUs * Hrs, this is because you ask for more RAM than each CPU has on average.
+- Your requested resource allocation
 
-We have -18078.77 CPU hours remaining. Keep this in mind. Do you need as much RAM or as many CPUs as requested?
-Run a test job and check it's efficiency using seff.
+    • time per task (hrs)  : 168
+    • cpus per task        : 4
+    • memory per task (gb) : 50
+    • array size (tasks)   : 37
+
+- Cost in CPU-hours on each queue
+
+    • normal
+      per task : 2,164.71
+      total    : 80,094.12
+    • bigmem
+      per task : 928.18
+      total    : 34,342.53
+    • hugemem
+      per task : 672.00
+      total    : 24,864.00
+
+- NB: These are the costs of submitting your script once.
+
+================= Advanced =================================
+
+- CPU-hours occupied by requested CPUs:
+
+    • per task : 672.00
+    • total    : 24,864.00
+
+- CPU-hours occupied by requested memory (per queue)
+
+    • normal
+      per task : 2,164.71
+      total    : 80,094.12
+    • bigmem
+      per task : 928.18
+      total    : 34,342.53
+    • hugemem
+      per task : 89.01
+      total    : 3,293.25
+
+================= End of Cost Report =======================
 ```
 
-You can see that it outputs your estimated costs on each of the three queues and tells you how many CPU hours remain. This is a very costly job that requests a lot of memory. It would cost substantially less if it is run on the larger memory queues. In this example there 8 CPUs requested and 96 Gb of memory - this is 12 Gb per CPU - so it should be submitted to the `bigmem` queue.
+You can see that that the script outputs the memory and NOK cost for your job across the different possible queues. It gives you a warning if you are requesting a lot of memory and some advice on how to deal with this. It also recommends the cheapest queue for you to submit the job to.
+
+The rest of the output is split into a basic and advanced section. In the basic section, you can see your requested resources. The utility also detects if this is an array script (provided that is in the `#SBATCH` header). It then tells you the cost of the job in CPU hours across each of the three available queues. Remember - this is all based on the assumption the job runs for exactly the time you requested.
+
+In the advanced section, it shows you how much you would be charged for the CPUs alone and then the CPU cost scaled by memory requested. The Saga pricing model charges you whichever is the largest of these two. In the case above, the CPU hours occupied by the requested memory is  higher for both the `normal` and `bigmem` queues. However, the CPU cost alone is smaller than the CPU*memory cost if you submit to `hugemem`. So this is why this is the best place to submit the job. 
+
+There are other ways to improve your cost estimates, including being sure you are actually requesting what you need. So read on for a guide on how to do this.
 
 ## Run a test job - an illustrative example as to why
 

@@ -262,6 +262,15 @@ NIRD is mounted within Saga. To access it you can use the following:
 ls /nird/projects/NS10082K/
 ```
 
+NIRD has two types of storage - `datalake` and `datapeak`. The distinction is [complex](https://documentation.sigma2.no/files_storage/nird/ts_dl.html) but for our purposes, data that is accesed more regularly is on `datapeak`, whereas data that is accessed less often is on `datalake`. 
+
+The standard NIRD directory defaults to datapeak, but you can acccess both like this
+
+``` {shell}
+/nird/datalake/NS10082K
+/nird/datapeak/NS10082K
+```
+
 You can also log-in to NIRD as a separate cluster to Saga. For example:
 
 ``` {shell}

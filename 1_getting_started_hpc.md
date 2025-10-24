@@ -107,6 +107,16 @@ chmod -R 775 /cluster/work/users/username
 
 This has the slight disadvantage of giving access to *everyone* on the cluster but no one can write to or delete files in your directory but you (and the system admins). However if one of us needs to help you, this will at least let us see what is going on.
 
+### Getting access to group scripts and common utils
+
+When you log onto unix and Saga, your shell checks several files for custom features or aliases you have set up. In your `$HOME` directory, you should use `nano` to include the following line:
+
+```
+export PATH=$PATH:/cluster/projects/nn10082k/bin
+```
+
+You can add other things to this file too if you wish. Aliases, a custom path colour and more. 
+
 ### Making logging in easier
 
 If you are like me, you will either forget or get very bored of typing
