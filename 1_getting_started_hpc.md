@@ -109,7 +109,7 @@ This has the slight disadvantage of giving access to *everyone* on the cluster b
 
 ### Getting access to group scripts and common utils
 
-When you log onto unix and Saga, your shell checks several files for custom features or aliases you have set up. In your `$HOME` directory, you should use `nano` to include the following line:
+When you log onto unix and Saga, your shell checks several files for custom features or aliases you have set up. In your `$HOME` directory, you should use `nano` to include the following line to your `.bash_profile` file:
 
 ```
 export PATH=$PATH:/cluster/projects/nn10082k/bin
