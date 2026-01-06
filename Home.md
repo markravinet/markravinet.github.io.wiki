@@ -23,7 +23,8 @@ If you have any questions or need advice, please contact Mark!
 6. [Managing data](3_managing_data) - a guide to working with data within the sparrow project. 
 7. [Modules and installing](4_modules_and_installing) - how to view and load modules.
 8. [Running conda on the cluster](5_using_conda_Saga) - how to run `conda` using Saga modules.
-9. [The sparrow style guide](6_style_guide) - guidelines for visualising data with custom palettes. 
+9. [The sparrow style guide](6_style_guide) - guidelines for visualising data with custom palettes.
+10. [A guide to sparrow genome resources](7_sparrow_genome_overview) - an explainer on the different genome assemblies, resources and how to switch between them
 
 ## Tools and scripts
 
