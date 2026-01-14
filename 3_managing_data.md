@@ -77,11 +77,11 @@ find * -name "PDOM2012NOR0025F*"
     NIRD. Using the same individual as above:
 
 ``` {shell}
-rsync -ravzhP /nird/projects/NS10082K/domesticus/PDOM2012NOR0025F* .
+rsync -ravzhP --chown=:username /nird/projects/NS10082K/domesticus/PDOM2012NOR0025F* .
 ```
 
 Here we use `rsync` because it is faster and it also allows you to
-restart failed copies. If you are downloading multiple individuals, it
+restart failed copies. The `--chown` component changes the group ownership after the files are copied. See below for a guide on exaclty what this means. If you are downloading multiple individuals, it
 might take some time so do it in a `screen`. As a general rule, reads
 are **never** to be stored in `/cluster/projects/nn10082k/` if they are
 backed up on NIRD.
@@ -205,7 +205,7 @@ transfer them from within a `screen` session from NIRD to SAGA using the
 following command:
 
 ``` {shell}
-rsync -ravzhP /nird/projects/NS10082K/domesticus/* .
+rsync -ravzhP --chown=:username /nird/projects/NS10082K/domesticus/* .
 ```
 
 This will use `rsync` to download every read from all domesticus samples
@@ -283,3 +283,34 @@ long-term storage facility.
 
 Please do not upload anything to NIRD without discussing it with Mark
 first.
+
+## A very important note on moving data - MUST READ
+
+One issue we have run into is the use of group permissions for different filesystems and how this can mess with our disk size quota. It is a complex issue and I will not go into all the detail here other than to say that when you copy files from NIRD or the project directory, if you do not change group ownership, it will still count towards our disk usage.
+
+The short summary of this is that by copying files to userwork, we are still eating into our quota, when we shouldn't be! Luckily this is very easy to solve. There are two different ways to deal with this depending on how you move or copy data.
+
+### Moving data with `mv` or `rsync`
+
+If you use either `mv` or `rsync` you need to change the group ownership immediately after doing so. So for example, if you copy or move a file from NIRD, you would do the following:
+
+``` {shell}
+# move the file to the current directory 
+mv /nird/datalake/NS10082K/test_file .
+# change ownership
+chgrp -R username test_file
+```
+
+Just replace the `username` with your own. You can also run this on directories if needed.
+
+### Alternative method: change while using rsync
+
+If you use `rsync` to copy you can change ownership while doing so. For example:
+
+```{shell}
+rsync -ravzh --chown=:username /nird/datalake/NS10082K/test_file .
+```
+
+This is especially useful if you are pulling down large files from NIRD.
+
+

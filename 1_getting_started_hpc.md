@@ -107,7 +107,7 @@ chmod -R 775 /cluster/work/users/username
 
 This has the slight disadvantage of giving access to *everyone* on the cluster but no one can write to or delete files in your directory but you (and the system admins). However if one of us needs to help you, this will at least let us see what is going on.
 
-### Getting access to group scripts and common utils
+### Setting up a `.bash_profile` script and getting access to group scripts and common utils
 
 When you log onto unix and Saga, your shell checks several files for custom features or aliases you have set up. In your `$HOME` directory, you should use `nano` to include the following line to your `.bash_profile` file:
 
@@ -115,7 +115,21 @@ When you log onto unix and Saga, your shell checks several files for custom feat
 export PATH=$PATH:/cluster/projects/nn10082k/bin
 ```
 
-You can add other things to this file too if you wish. Aliases, a custom path colour and more. 
+You can also do it like so - this will add the line to your `bash_profile` without you needing to open an editor. 
+
+```
+echo 'PATH=$PATH:/cluster/projects/nn10082k/bin' >> ~/.bash_profile
+
+```
+
+You can add other things to this file too if you wish. Aliases, a custom path colour and more. However, you should also add these lines:
+
+```
+echo 'CPU_AVAIL=$(cost -p nn10082k --parsable | grep "Available" | cut -f 3 -d "|")' >> ~/.bash_profile
+echo 'echo "There are ${CPU_AVAIL} remaining CPU hours for our group - remember to check your job memory requests carefully!"' >> ~/.bash_profile
+```
+
+This will ensure you get a little reminder about memory use on login.
 
 ### Making logging in easier
 
