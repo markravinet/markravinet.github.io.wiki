@@ -301,7 +301,7 @@ mv /nird/datalake/NS10082K/test_file .
 chgrp -R username test_file
 ```
 
-Just replace the `username` with your own. You can also run this on directories if needed.
+Just replace the `username` with your own. You can also run this won directories if needed.
 
 ### Alternative method: change while using rsync
 

@@ -92,6 +92,8 @@ CrossMap bed Elgvin_to_bPasDom1.chn test.bed
 
 This will print the new coordinates to the screen but you can easily do this for many many positions in the genome and write it to an output file. For larger examples, it is **strongly** recommended that you use CrossMap within a slurm script.
 
+Note that this example is to show how to liftover from Elgvin to the new genome. If you wish to convert the other way, you can use the `bPasDom1_to_Elgvin.chn` chain file. 
+
 ## Other sparrow resources of use
 
 If you are doing population genomic analyses, you might need to use recombination maps. You can find these in the following directory: `/cluster/projects/nn10082k/recombination_maps`. Note that these are derived from the linkage map published [here](https://pubmed.ncbi.nlm.nih.gov/31912659/), developed using the Elgvin genome and *crucially* is for the autosome only. 
