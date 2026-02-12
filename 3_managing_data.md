@@ -126,7 +126,7 @@ please just ask Mark!
 
 If you are working on sparrows in the group, you should have access to
 the [sparrow sample
-catalogue](https://docs.google.com/spreadsheets/d/1skZOeMWOVOQwf02NhBJlwwTd6afYlAzFDjRrIWNsqKc/edit?usp=sharing).
+catalogue](https://docs.google.com/spreadsheets/d/1uvJCeU0yzyKEFtsFn4MWuEVckaEcdC3METrwCKTMBaY/edit?usp=sharing).
 This is an open (but not editable) spreadsheet that you can search for
 the location of blood, extracted DNA and sequence data (i.e. reads and
 bams). It is regularly updated and will help you find what you need on
